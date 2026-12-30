@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>うらめしくないや</title>
+<meta name="description" content="おばけのMが占う、無料の占いアプリ。入力した内容はどこにも送られません。">
+<link rel="icon" href="img/face.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="うらめしくないや">
+<meta property="og:description" content="うらめしや。……って言うの、やめたんだ。おばけのMが占うよ。">
+<meta property="og:url" content="https://0alab.github.io/urameshikunaiya/">
+<meta property="og:image" content="https://0alab.github.io/urameshikunaiya/img/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="星の帽子をかぶった白いおばけのMと、うらめしくないやの文字">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="うらめしくないや。白いおばけの占い師Mがいる占いアプリ。オラクル、ルーン、易、ホラリー、西洋占星術、四柱推命、宿曜、九星、数秘、マヤ暦、相性など14種から選び、占いたい項目と名前や誕生日を入れると結果が読める。2027年の鑑定つき。すべてブラウザの中だけで動く。水色とピンクのかわいい画面。fortune telling, oracle cards, horoscope, compatibility.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#c9d6ff;--paper:#fff;--ink:#2c3160;--soft:#525987;--line:#93a5e6;--kaki:#b62a52;--fill:#ff7f9f;--on:#3a1022;--leaf:#6f86e8;--wash:#e3eaff;--say:#fff;--sayink:#2c3160;--moon:#c9d6ff;--d:"Yusei Magic","Hiragino Maru Gothic ProN",sans-serif;--k:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-synthesis:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:68px;height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Zen Maru Gothic","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--d);font-weight:700;line-height:1.35;margin:0;text-wrap:balance;word-break:auto-phrase}
+h2{font-size:clamp(25px,3.4vw,36px)}h3{font-size:19px}p{margin:0;max-width:42em}a{color:var(--kaki)}
+[hidden]{display:none!important}
+.band{padding:clamp(32px,5vw,68px) max(5vw,16px)}.band>*{max-width:1180px;margin-inline:auto}.wash{background:var(--wash)}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px}legend,.lb{font-weight:700;padding:0;margin-bottom:4px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:10px;min-height:46px;padding:8px 12px;width:100%}
+.ymd{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}.ymd label{display:grid;gap:2px;font-size:14px;color:var(--soft)}
+.row input[type=time]{flex:1 1 130px;width:auto}.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
+input[type=checkbox],input[type=radio]{accent-color:var(--fill);width:20px;height:20px;min-height:0;flex:none;padding:0}
+button{font:inherit;font-weight:700;min-height:46px;padding:9px 22px;border-radius:99px;border:0;background:var(--fill);color:var(--on);cursor:pointer}
+button.sub{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}button.sub:hover{background:var(--paper)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--kaki);outline-offset:2px}
+.note{font-size:14px;color:var(--soft);line-height:1.65}.err{color:var(--kaki);font-weight:700}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}#cn{display:flex;gap:4px;overflow-x:auto;padding:6px max(5vw,16px);scrollbar-width:none;position:relative}
+#cn button,.tabs button{flex:none;background:none;color:var(--ink);padding:8px 14px;min-height:44px;font-weight:500}#cn button:hover,.tabs button:hover{background:var(--paper)}#cn [aria-selected=true],.tabs [aria-selected=true]{background:var(--fill)!important;color:var(--on)}
+.turn{display:flex;gap:10px;padding-block:20px!important}.turn>*{margin:0!important}#nv{margin-left:auto!important}
+.fromr{animation:sl .35s both;--sx:60px}.froml{animation:sl .35s both;--sx:-60px}@keyframes sl{from{opacity:0;transform:translateX(var(--sx))}}#rep{overflow-x:clip}
+section>h2{margin-bottom:8px}section>*+*{margin-top:18px}section>h2+p{margin-top:6px}
+.kind{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;line-height:1.7;vertical-align:middle}
+.k1{border:1.5px solid var(--ink)}.k2{border:1.5px dashed var(--ink);border-radius:6px}.k3{background:var(--ink);color:var(--bg);border-radius:99px}
+.pill4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border-radius:22px;overflow:hidden;text-align:center}
+.pill4>div{padding:16px 4px}.pill4>div+div{border-left:1px solid var(--line)}
+.pill4 b{display:block;font:700 clamp(32px,6vw,54px)/1.12 var(--d)}.pill4 span{display:block;font-size:14px;color:var(--soft);line-height:1.5}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:0 36px;margin-bottom:0}
+.facts>div{border-top:1.5px solid var(--line);padding:16px 0}.facts dt{font-weight:700}.facts dd{margin:0}
+.facts .big{font:700 23px/1.4 var(--d)}
+.num,td.sc b{font-variant-numeric:tabular-nums}
+.flow{display:flex;gap:3px;align-items:flex-end;height:230px}
+.flow div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:clamp(9px,1.5vw,13px);font-variant-numeric:tabular-nums;line-height:1.5}
+.flow i{display:block;background:var(--leaf);border-radius:5px 5px 0 0}.flow .now i{background:var(--fill)}.flow .now{font-weight:700;color:var(--kaki)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.65}
+th,td{text-align:left;vertical-align:top;padding:12px 14px 12px 0;border-bottom:1px solid var(--line)}
+thead th{font-size:14px;color:var(--soft);font-weight:500;border-bottom-width:2px}
+td.sc{white-space:nowrap;width:104px}td.sc b{font-size:21px;line-height:1.2}
+.bar{display:block;height:8px;border-radius:9px;background:var(--wash);overflow:hidden;margin-top:4px}.wash .bar{background:var(--bg)}.bar i{display:block;height:100%;background:var(--leaf);border-radius:9px}.hot .bar i{background:var(--fill)}
+tr.sel{background:color-mix(in srgb,var(--fill) 15%,transparent)}
+.fl{display:inline-block;font-size:13px;border-bottom:2px solid var(--fill);margin-right:8px;line-height:1.5}
+.kanji{display:grid;grid-template-columns:auto 1fr;gap:16px 32px;align-items:center}.kanji b{font:700 clamp(110px,22vw,210px)/1 var(--d);color:var(--kaki)}
+.kanji q{font:700 clamp(20px,2.8vw,28px)/1.7 var(--d);quotes:none}
+.box{background:var(--paper);border-radius:22px;padding:22px clamp(16px,2.6vw,30px)}.box>*+*{margin-top:12px}
+.wait::after{content:"";display:inline-block;width:9px;height:9px;border-radius:9px;background:var(--fill);margin-left:9px;animation:p 1.4s ease-in-out infinite alternate}@keyframes p{to{opacity:.15}}
+@media(prefers-reduced-motion:reduce){.wait::after{animation:none}}
+@media(max-width:760px){.items>div{grid-template-columns:1fr auto}.items>div>div{grid-column:1/3}
+.kanji{grid-template-columns:1fr}}
+/* 会話 */
+#talk{height:100vh;height:100dvh;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(380px,1fr)}
+.stage{display:grid;grid-template-rows:auto 1fr;padding:clamp(20px,4vh,48px) clamp(18px,3vw,48px);min-height:0}.stage h1{font-size:clamp(40px,5.2vw,96px);line-height:1.1;color:#3b429c;font-weight:400}
+.stage h1{white-space:nowrap}
+.stage img{width:100%;height:100%;min-height:0;object-fit:contain;object-position:50% 60%}
+.room{background:var(--wash);overflow-y:auto;padding:12px clamp(16px,2.6vw,38px) 40px}.room section{display:grid;gap:18px}.room section>*{margin-block:0}.room h2{font-size:clamp(26px,2.6vw,34px)}
+.top2{display:flex;justify-content:flex-end;gap:8px;margin-bottom:16px}.top2 button{min-height:44px;padding:6px 14px;font-size:14px;font-weight:500}#bk{margin-right:auto}
+#ml{display:grid;gap:20px}#ml h3{font-size:15px;color:var(--soft);margin-bottom:8px}#ml .g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}
+#ml button{border-radius:18px;background:var(--paper);color:var(--ink);text-align:left;padding:11px 15px;display:grid;gap:1px;align-content:start;font:700 18px/1.45 var(--d)}#ml button:hover{background:#f0f3ff}#ml span{font:400 14px/1.5 "Zen Maru Gothic","Hiragino Sans",sans-serif;color:var(--soft)}
+#ml .big{grid-column:1/-1;background:var(--fill);color:var(--on);font-size:22px;padding:15px 18px}#ml .big:hover{background:#ff95b0}#ml .big span{color:var(--on)}
+.lk{background:none;color:var(--soft);text-decoration:underline;padding:4px 6px;min-height:44px;font-weight:400}.foot{margin-top:4px}
+#f{display:grid;gap:20px}#go{min-height:54px;font-size:18px}#ks:not(:empty){margin-top:10px;display:grid;gap:8px}#ks label{display:grid;grid-template-columns:1fr 6em;align-items:center;gap:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills label{cursor:pointer}.pills input{position:absolute;opacity:0;width:1px;height:1px}.pills span{display:block;padding:9px 17px;border-radius:99px;box-shadow:inset 0 0 0 1.5px var(--line)}.pills input:checked+span{background:var(--fill);color:var(--on);box-shadow:none}.pills input:focus-visible+span{outline:3px solid var(--kaki);outline-offset:2px}
+.deck{display:grid;gap:12px;min-width:0;margin-block:6px}.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;position:relative;padding:2px}#cn .nz,.tabs .nz{font-weight:700}
+.track{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(-1*clamp(16px,2.6vw,38px));padding:2px clamp(16px,2.6vw,38px) 12px;scroll-padding-inline:clamp(16px,2.6vw,38px);overscroll-behavior-x:contain;scrollbar-color:var(--line) transparent}
+.track.wide{margin-inline:0;padding-inline:2px;scroll-padding-inline:2px}.track.wide article{flex-basis:min(84%,310px)}.track .hot{box-shadow:inset 0 0 0 3px var(--fill)}
+.tag{justify-self:start;background:var(--fill);color:var(--on);border-radius:99px;padding:3px 14px;font-size:15px;font-weight:700}.pt{float:right;font-size:26px}.pt small{font-size:13px}.track .bar{background:#dbe3ff}.track .bar i{background:var(--fill)}
+.track ul{margin:0;padding-left:1.2em;display:grid;gap:6px;line-height:1.6}.track details{align-self:end;font-size:14px;color:var(--soft)}.track summary{cursor:pointer;min-height:36px;padding-top:6px}.track details p{font:500 13px/1.65 "Zen Maru Gothic",sans-serif}
+.track .seg{margin-top:4px}.track .seg button{background:none;color:var(--sayink);box-shadow:inset 0 0 0 1.5px #93a5e6;padding:4px 2px}.yr{margin-top:22px}
+.track article{flex:0 0 min(88%,460px);scroll-snap-align:start;background:var(--say);color:var(--sayink);border-radius:22px;padding:20px 22px;display:grid;gap:10px;align-content:start}.track article:only-child{flex-basis:100%}.track h3{font-size:24px}.track p{font:500 17px/1.85 var(--k)}.track .note{font:500 14px/1.6 "Zen Maru Gothic",sans-serif;color:var(--soft)}
+#res{display:flex;flex-direction:column;gap:12px}#res>*{animation:in .6s both;animation-delay:calc(var(--i)*.55s)}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+.say{display:grid;grid-template-columns:44px minmax(0,auto);gap:10px;align-self:flex-start;max-width:min(96%,36em)}.say img{width:44px;height:44px;border-radius:50%;display:block}
+.say p{background:var(--say);color:var(--sayink);border-radius:4px 20px 20px 20px;padding:11px 16px;white-space:pre-wrap;overflow-wrap:anywhere;font:500 16px/1.8 var(--k)}.say.n img{visibility:hidden;height:0}
+.cast{background:var(--paper);border-radius:20px;padding:14px 16px}.cast h3{font-size:16px;margin-bottom:10px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,132px));gap:14px 12px}.card{margin:0}
+.face{aspect-ratio:5/8;background:#3b429c;color:#fff;border-radius:8px;display:grid;place-content:center;justify-items:center;gap:10px;padding:14px 8px;text-align:center;box-shadow:inset 0 0 0 5px #3b429c,inset 0 0 0 7px #ffe27a;animation:turn .5s both;font:700 17px/1.35 var(--d)}
+.face svg{width:44px;height:44px;fill:#ffe27a}.face i{font:400 52px/1 "Noto Sans Runic","Segoe UI Historic",sans-serif}.rev .face>*{transform:rotate(180deg)}
+.card p{font-size:14px;line-height:1.5;margin-top:5px}@keyframes turn{from{transform:scaleX(0)}}
+.gua{display:flex;gap:26px;flex-wrap:wrap;align-items:center}.lines{display:grid;gap:6px;width:84px}.lines i{height:9px;border-radius:2px;background:var(--ink)}.lines i.y{background:linear-gradient(90deg,var(--ink) 42%,transparent 42% 58%,var(--ink) 58%)}.lines i.c{outline:2px solid var(--kaki);outline-offset:1px}
+.cast dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:15px}.cast dt{color:var(--soft)}.cast dd{margin:0}
+#care{background:var(--say);color:var(--sayink);border-radius:10px;margin-bottom:18px;padding:14px 18px;font-size:15px}#care a{color:var(--kaki);font-weight:700}#care ul{margin:6px 0;padding-left:1.2em}#care button{color:var(--sayink)}#care button:hover{background:#fff}
+/* 一年鑑定 */
+.yh{background:var(--moon);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center;padding-bottom:0}.yh>*{margin-inline:0;max-width:none}
+.yh h1{font-size:clamp(36px,6vw,74px);line-height:1.15}.yh .tx{display:grid;gap:14px;justify-items:start;padding-bottom:28px}.yh .sub{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.yh .sub:hover{background:#fff}.yh img{height:clamp(220px,32vw,400px);display:block;align-self:end}
+#stars{width:100%;height:230px;display:block}#stars text{fill:var(--ink);font:500 13px "Zen Maru Gothic",sans-serif;text-anchor:middle}#stars g{cursor:pointer}#stars path{fill:#4a53b5}#stars .h path{fill:#f0557d}
+.yrs{display:grid;gap:4px 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}.yrs div{display:grid;grid-template-columns:4.2em 1fr;align-items:center;border-top:1px solid var(--line);padding:6px 0}.seg{display:flex;gap:5px}.seg button{flex:1;padding:4px;font-size:14px;font-weight:500;min-height:44px}.seg button[aria-pressed=true]{background:var(--fill);color:var(--on);box-shadow:none}
+@media(max-width:860px){#talk{height:auto;grid-template-columns:minmax(0,1fr)}.room{overflow:visible}.stage{grid-template:auto auto/minmax(0,1fr);justify-items:center;gap:4px;padding:14px 16px 4px}.stage h1{font-size:clamp(30px,10.4vw,64px)}.stage img{height:clamp(150px,44vw,260px)}.yh{grid-template-columns:minmax(0,1fr) 34%}.yh img{height:auto;width:100%}}
+@media(max-width:480px){.yh{grid-template-columns:minmax(0,1fr)}.yh img{width:58%;justify-self:center}.yh .tx{padding-bottom:0}}
+@media(prefers-reduced-motion:reduce){.face,.fromr,.froml,#res>*{animation:none}}
+.x{display:inline-flex;align-items:center;min-height:46px;padding:9px 22px;border-radius:99px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none}.x:hover{background:#434a86}
+.xs{border:1.5px dashed var(--line);border-radius:20px;padding:16px 18px;display:grid;gap:12px;justify-items:start}.xs p{white-space:pre-line;font-size:15px;overflow-wrap:anywhere}
+/* 幕開け: 言葉だけ。CSSだけで終わるので、スクリプトが動かなくても幕は上がる */
+#op{position:fixed;inset:0;z-index:50;background:#3b429c;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(26px,5vh,52px);padding:24px;text-align:center;cursor:pointer;animation:up .7s 3.6s both}
+#op .a{font:700 clamp(44px,14vw,150px)/1.16 var(--d);max-width:none;animation:slam .16s .5s both}
+#op .b{font:500 clamp(17px,3vw,30px)/1.6 var(--d);animation:soft .7s 1.3s both}
+#op.off{display:none}
+@keyframes slam{from{opacity:0;transform:scale(1.12)}}@keyframes soft{from{opacity:0}}@keyframes up{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#op .a,#op .b{animation:none}#op{animation:up .01s 3s both}}
+</style>
+</head><body>
+<div id="op"><p class="a">うらめしや。</p><p class="b">……って言うの、やめたんだ。</p></div>
+<div id="talk">
+<div class="stage"><h1>うらめしくないや</h1><img src="img/m.svg" alt="星の帽子をかぶった、白いおばけのM"></div>
+<div class="room" id="room">
+<div class="top2"><button class="sub" id="bk" hidden>占いを選びなおす</button><button class="sub" id="bh">つらいときの窓口</button></div>
+<div id="care" hidden></div>
+<section id="s1"><div class="say"><img src="img/face.svg" alt="M" width="44" height="44"><p id="hi"></p></div><h2>何で占う？</h2><div id="ml"></div>
+<p class="note foot">入力した内容はどこにも送られず、このブラウザの中だけに残ります。<button type="button" class="lk" id="wipe">記録を消す</button> <span id="wm" role="status"></span></p></section>
+<section id="s2" hidden><h2 id="ft"></h2><div class="say"><img src="img/face.svg" alt="M" width="44" height="44"><p id="as"></p></div>
+<form id="f" novalidate>
+<fieldset data-n="topic"><legend>占いたい項目（いくつでも）</legend><div class="pills" id="tp"></div></fieldset>
+<div><label class="lb" for="nm">ニックネーム</label><input id="nm" maxlength="20" autocomplete="off" aria-describedby="nn"><p class="note" id="nn" style="margin-top:6px">本名でも占えますが、自己責任でお願いします。入力した内容はどこにも送られず、このブラウザの中だけに残ります。</p><div id="ks"></div></div>
+<fieldset data-n="date"><legend id="ld">生年月日</legend><div class="ymd"><label>年（西暦）<input id="y" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label><label>月<select id="m"></select></label><label>日<select id="d"></select></label></div></fieldset>
+<fieldset data-n="other"><legend>相手の生年月日</legend><div class="ymd"><label>年（西暦）<input id="oy" inputmode="numeric" maxlength="4" placeholder="1990" autocomplete="off"></label><label>月<select id="om"></select></label><label>日<select id="od"></select></label></div></fieldset>
+<fieldset data-n="time"><legend>出生時刻</legend><div class="row"><input type="time" id="t" aria-label="出生時刻"><label class="ck"><input type="checkbox" id="tu">わからない</label></div></fieldset>
+<div data-n="place"><label class="lb" for="pl">出生地</label><select id="pl"></select>
+<div id="ab" class="ymd" hidden style="margin-top:8px"><label>緯度<input id="la" inputmode="text" placeholder="48.86"></label><label>経度<input id="lo" inputmode="text" placeholder="2.35"></label><label>時差<input id="tz" inputmode="text" placeholder="1"></label></div></div>
+<fieldset data-n="sex"><legend>性別</legend><div class="row" style="gap:4px 18px"><label class="ck"><input type="radio" name="sx" value="女性">女性</label><label class="ck"><input type="radio" name="sx" value="男性">男性</label><label class="ck"><input type="radio" name="sx" value="その他">その他</label></div><p class="note">10年ごとの流れの向きを決めるのに使います。</p></fieldset>
+<div data-n="now"><label class="lb" for="hp">いまいる場所</label><select id="hp"></select><p class="note">星の見え方は場所で変わります。日本国内だけに対応しています。</p></div>
+<p id="fe" class="err" role="alert" hidden></p>
+<button id="go"></button>
+</form></section>
+<section id="s3" hidden><div id="res" aria-live="polite"></div><div id="xs" class="xs" hidden><p id="xp"></p><a class="x" id="xa" target="_blank" rel="noopener">これをXに投稿</a></div><div class="row" id="nx"></div></section>
+</div></div>
+<div id="year" hidden>
+<header class="band yh"><div class="tx"><h1>2027年を、まるごと</h1><p id="yi"></p><div class="row"><button id="yb">ほかの占いをする</button><button class="sub" id="yn">出生情報を直す</button><a class="x" id="xy" target="_blank" rel="noopener">Xに投稿</a></div></div><img src="img/m.svg" alt=""></header>
+<main id="rep" hidden>
+<nav><div id="cn" role="tablist" aria-label="章"><button type="button" role="tab" data-c="y2027">2027年</button><button type="button" role="tab" data-c="months">月別</button><button type="button" role="tab" data-c="next">10年</button><button type="button" role="tab" data-c="self">性格</button><button type="button" role="tab" data-c="past">過去15年</button><button type="button" role="tab" data-c="plan">行動</button><button type="button" role="tab" data-c="common">共通点</button><button type="button" role="tab" data-c="meishiki">命式</button></div></nav>
+<section class="band" id="meishiki"></section><section class="band wash" id="self"></section><section class="band" id="common"></section><section class="band wash" id="past"></section><section class="band" id="y2027"></section><section class="band wash" id="months"></section><section class="band" id="next"></section><section class="band wash" id="plan"></section>
+<div class="band turn"><button class="sub" id="pv"></button><button id="nv"></button></div><footer class="band"><p id="yd"></p><p style="margin-top:14px"><b>点数は、時期どうしを比べるための目安です。</b>科学的な予測や確率ではありません。転職、結婚、お金、健康などの大きな判断は、これだけで決めないでください。</p><p style="margin-top:18px" class="row"><button class="sub" id="copy">全文をコピー</button><span id="cm" role="status"></span></p></footer>
+</main></div>
+<script src="vendor/astronomy.browser.min.js"></script>
+<script src="engine.js"></script>
+<script src="draw.js"></script>
+<script src="words.js"></script>
+<script src="items-birth.js"></script>
+<script src="items-draw.js"></script>
+<script src="read.js"></script>
+<script src="m.js"></script>
+<script src="app.js"></script>
+</body></html>
